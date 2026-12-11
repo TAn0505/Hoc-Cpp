@@ -6,7 +6,6 @@ int main() {
     double diem;
     bool daNhapDiem = false;
     do {
-        cout << "\n========== MENU ==========" << endl;
         cout << "1. Nhap diem" << endl;
         cout << "2. Xem diem vua nhap" << endl;
         cout << "3. Thoat" << endl;
