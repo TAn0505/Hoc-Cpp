@@ -1,23 +1,32 @@
 #include <iostream>
 #include <string>
 using namespace std;
-//Đề bài: Viết chương trình (file baitap2.cpp) nhập số nguyên dương N. Dùng vòng lặp for duyệt từ 1 đến N, dùng continue để bỏ qua các số không chia hết cho 3, sau đó in ra: số lượng các số chia hết cho 3 và tổng của chúng.
-int main(){
-    int N;
-    cout << "Nhap so nguyen duong N: ";
-    cin >> N;
-    int soLuong = 0;
-    int tong = 0;
-    if (N <= 0){
-        cout << "So nguyen duong khong hop le. Vui long nhap lai !";
-    } else {
-        for (int i = 1; i <= N; i++){
-            if (i % 3 != 0) continue;
-            soLuong = soLuong + 1;
-            tong = tong + i;
-        }
+int main() {
+    long long n;
+    cout << "Nhap so nguyen duong n: ";
+    cin >> n;
+
+    while (n <= 0) {
+        cout << "n phai la so nguyen duong! Vui long nhap lai: ";
+        cin >> n;
     }
-    cout << "So luong cac so chia het cho 3 la: " << soLuong << endl;
-    cout << "Tong cac so chia het cho 3 la: " << tong;
+
+    long long goc = n;
+    long long soDao = 0;
+
+    while (n > 0) {
+        int chuSo = n % 10;
+        soDao = soDao * 10 + chuSo;
+        n /= 10;
+    }
+
+    cout << "So dao nguoc la: " << soDao << endl;
+
+    if (soDao == goc) {
+        cout << goc << " la so doi xung." << endl;
+    } else {
+        cout << goc << " khong phai la so doi xung." << endl;
+    }
+
     return 0;
 }
